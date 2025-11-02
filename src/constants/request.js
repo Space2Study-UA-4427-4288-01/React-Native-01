@@ -10,5 +10,11 @@ export const URLs = {
       delete: 'resources-categories',
       post: '/resources-categories'
     }
+  },
+  users: {
+    get: '/users',
+    update: '/users',
+    delete: '/users/delete',
+    myProfile: '/users/myProfile'
   }
 }

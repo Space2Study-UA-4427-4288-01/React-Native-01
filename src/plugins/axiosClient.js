@@ -10,6 +10,7 @@ async function initAxiosClient() {
   axiosClient = axios.create({
     withCredentials: true,
     baseURL: process.env['API_BASE_PATH'],
+    timeout: 10000,
     headers: {
       cookie: token
     },
