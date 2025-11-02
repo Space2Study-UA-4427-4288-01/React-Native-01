@@ -1,5 +1,6 @@
 import { Buffer } from 'buffer'
 import * as SecureStore from 'expo-secure-store'
+import { Platform } from 'react-native'
 
 export const parseJwt = (token) => {
   const base64Url = token.split('.')[1]
@@ -18,8 +19,17 @@ export const parseJwt = (token) => {
 }
 
 export const getAccessToken = async () => {
-  const token = await SecureStore.getItemAsync('accessToken')
-  return token
+  try {
+    // SecureStore is not available on web, use localStorage as fallback
+    if (Platform.OS === 'web') {
+      return typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : null
+    }
+    const token = await SecureStore.getItemAsync('accessToken')
+    return token
+  } catch (error) {
+    console.error('SecureStore getItemAsync error:', error)
+    return null
+  }
 }
 
 const createQueryParamsString = (query) => {
